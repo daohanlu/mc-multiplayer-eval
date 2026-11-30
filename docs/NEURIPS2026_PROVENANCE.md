@@ -55,28 +55,28 @@ has 3 VLM API errors, all for `no_kv_cache_backprop`, counted as incorrect.
 ### Code state
 
 Grounding, Building, and Consistency ran from 2026-05-05 23:07 to 2026-05-06 08:47 on
-`icml-ablations` at `3360d56` with uncommitted changes. Those changes were committed on
-2026-07-25 as `4eb426c`, the first commit that reproduces the numbers. The logs are
+`icml-ablations` at `5250a57` with uncommitted changes. Those changes were committed on
+2026-07-25 as `98507c4`, the first commit that reproduces the numbers. The logs are
 `logs/eval_strict_generated{,_retry,_structure,_structure_thinking}.log`.
 
 Movement was not part of that run. Its trial files come from older code:
 
 | Models | Date | HEAD |
 |---|---|---|
-| flagship, from_scratch, causvid_dmd, causvid_regression, no_kv_cache_backprop | 2026-01-26 | `0c79a4a` |
-| concat_c | 2026-01-28 | `27d6e77` |
-| no_player_attn_sf | 2026-05-02 | `3360d56` with uncommitted changes |
+| flagship, from_scratch, causvid_dmd, causvid_regression, no_kv_cache_backprop | 2026-01-26 | `6ed3b6a` |
+| concat_c | 2026-01-28 | `e807261` |
+| no_player_attn_sf | 2026-05-02 | `5250a57` with uncommitted changes |
 
 `handlers/mc_multiplayer_handler_translation.py` and `handlers/camera_utils.py` are
-identical between `0c79a4a` and `3360d56`, and the `run_eval.py` changes between them (the
+identical between `6ed3b6a` and `5250a57`, and the `run_eval.py` changes between them (the
 33-frame ablation flag, `_long` dataset matching) do not affect translationEval. The column
 was still never run under a single code state. One `--eval-types translation` run on
-`4eb426c` or later would settle that for the camera-ready.
+`98507c4` or later would settle that for the camera-ready.
 
 **Sanity check, 2026-11-06 (not published).** The whole Movement column was re-run once on
 this branch (`329a2ae`), all 7 models and ground truth, 3 trials each, with the same judge
 (`gemini-3-flash-preview`, thinking off), dataset, and generations; results in
-`results_json_movement_rerun/`. The only change to the translation handler since `0c79a4a`
+`results_json_movement_rerun/`. The only change to the translation handler since `6ed3b6a`
 is the late-episode hook, which is inactive unless `LATE_EPISODE_QUERY` is set (it was not).
 The paper keeps the published numbers; this run only checks them.
 
