@@ -23,7 +23,7 @@ Two questions, two tasks:
 | Consistency models | `flagship` (Solaris Default) and `concat_c` (Frame Concat, Table 2) |
 | Artifact models | all 7 in the supplementary material |
 
-**The answers committed at `676789d` are stale.** That commit predates Oscar and
+**The answers committed at `a6959e3` are stale.** That commit predates Oscar and
 srivats, and Georgy was at 128/256 then (they finished 256/256 on 2026-07-27). Run `./deploy.sh fetch` before scoring,
 or the numbers below will not reproduce.
 
