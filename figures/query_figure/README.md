@@ -34,4 +34,6 @@ Resolution of the screenshots: the third-person views are 2560x1440 and the Co-M
 "same direction" (both) and Movement (all four). They look soft if shown much larger than in the
 paper.
 
+**Known issue (not fixed in the camera-ready or arXiv v3):** the Co-Movement panel's question, "Within the frame, did the other player move closer, farther, left, right, or show no motion?", paraphrases the screen-relative prompt of the unreported `coMovementEval` / `coMovementWithDividerEval` variants. The reported eval (`coMovementAlwaysRelativeMotionEval`, published as `coMovementEval`) asks Movement's question word for word (`MinecraftCoMovementAlwaysRelativeHandler.get_prompt`, and the paper's prompt table), so the panel should show the Movement panel's question. The Figma file carries the same note.
+
 Where each frame comes from is in `docs/NEURIPS2026_PROVENANCE.md` ("Fig. 14").

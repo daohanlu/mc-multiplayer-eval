@@ -203,6 +203,8 @@ Ghostscript to 300 ppi at the figure's own scale (`-dColorImageResolution=300`, 
   answer "closer" for both players. The first-person views are those frames; the third-person
   views are the demo camera's frames 90 and 130, cropped to pixels (450, 610)–(1926, 1440).
 
+**Known issue (not fixed in the camera-ready or arXiv v3):** the Co-Movement panel's question, "Within the frame, did the other player move closer, farther, left, right, or show no motion?", paraphrases the screen-relative prompt of the unreported `coMovementEval` / `coMovementWithDividerEval` variants. The reported eval (`coMovementAlwaysRelativeMotionEval`, published as `coMovementEval`) asks Movement's question word for word (`MinecraftCoMovementAlwaysRelativeHandler.get_prompt`, and the paper's prompt table), so the panel should show the Movement panel's question. The Figma file carries the same note.
+
 ## Co-movement eval
 
 > **Public name (2026-11-24).** The reported dataset `coMovementAlwaysRelativeMotionEval` is published as **`coMovementEval`**: in the public `solaris` repo (PR #7), on Hugging Face (`eval/coMovementEval/`), in `solaris-engine` (PR #13) and in the NeurIPS paper. It is the only co-movement mode that was kept (both bots take the same egocentric action), so the qualifier was dropped. **The public `coMovementEval` is not the internal `coMovementEval` in this repo**, which is the unreported diagnostic with opposite-command episodes (from `mc-multiplayer-data`, branch `fred/mutual-approach-eval`). Folder and result names here keep the old names.
