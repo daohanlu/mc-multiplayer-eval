@@ -6,7 +6,8 @@ Branch `neurips2026-camera-ready` holds the code for the camera-ready. The train
 including the experiment script and checkpoints behind each paper row and the FID logs,
 is on the same-named branch of the training repo
 ([ojmichel/jax_oasis, `neurips2026-camera-ready`](https://github.com/ojmichel/jax_oasis/tree/neurips2026-camera-ready),
-see its `NEURIPS2026.md`).
+see its `NEURIPS2026.md`). To reproduce the evaluations, including from scratch with the public
+release, start from [`REPRODUCE.md`](REPRODUCE.md).
 
 | Paper table | Regenerate with | Details |
 |---|---|---|

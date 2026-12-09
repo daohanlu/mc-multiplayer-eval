@@ -15,7 +15,7 @@ results trees relative to the working directory.
 | `fvd/` | Test-split FVD (paper Table 8): the 2026-05-06 code, results, and logs, and `fvd_table8.sh` to regenerate the table. See its `README.md` |
 | `figures/` | Scripts and data for paper figures made outside the eval pipeline, e.g. `n_player_scaling/` (Fig. 9) |
 | `tools/` | Standalone utilities: plots, log parsers, download helpers |
-| `docs/` | Dataset build history and source mapping, and [`NEURIPS2026_PROVENANCE.md`](docs/NEURIPS2026_PROVENANCE.md): where every number in the NeurIPS 2026 submission comes from |
+| `docs/` | Dataset build history and source mapping; [`REPRODUCE.md`](docs/REPRODUCE.md): how to reproduce every NeurIPS 2026 evaluation, from the archived runs or from the public release; and [`NEURIPS2026_PROVENANCE.md`](docs/NEURIPS2026_PROVENANCE.md): where every number in the NeurIPS 2026 submission comes from |
 | `mc_multiplayer_*` | Eval datasets (clips + action logs) and model generations |
 | `results_json*`, `results_*` | VLM eval result trees. Left at the root because scripts and provenance records reference them by these paths |
 
