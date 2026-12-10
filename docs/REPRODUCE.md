@@ -15,11 +15,11 @@ came from (code state, results tree, logs) and the known discrepancies.
 
 | Place | What it holds for the paper's evals |
 |---|---|
-| [`solaris-wm/solaris`](https://github.com/solaris-wm/solaris) (public, branch `v2`; camera-ready eval in PR #7) | Model code; the generation configs (`config/inference.yaml` for the eval sets, `config/inference_fvd.yaml` for FVD); eval segment ids (`src/data/eval_ids/`); FID during inference; the maintained copies of `vlm_eval/` and `fvd/` |
+| [`solaris-wm/solaris`](https://github.com/solaris-wm/solaris) (public, branch `v2`) | Model code; the generation configs (`config/inference.yaml` for the eval sets, `config/inference_fvd.yaml` for FVD); eval segment ids (`src/data/eval_ids/`); FID during inference; the maintained copies of `vlm_eval/` and `fvd/` |
 | This repo (`neurips2026-camera-ready`) | Development history of the eval code; every results tree behind the paper; the table builders; the FVD archive; the human evaluation; scripts for figures made outside the eval pipeline; provenance |
 | [`ojmichel/jax_oasis`](https://github.com/ojmichel/jax_oasis/tree/neurips2026-camera-ready) (private, `neurips2026-camera-ready`) | Training, and the generation runs and in-training FID behind every paper row (`NEURIPS2026.md`) |
 | [`nyu-visionx/solaris-eval-datasets`](https://huggingface.co/datasets/nyu-visionx/solaris-eval-datasets) | Ground-truth eval episodes. These are the episodes the paper scored: spot checks of action files from Movement, Building, Grounding and both Consistency sets are byte-identical to `mc_multiplayer_v2_eval_new_sneak_combined/` (checked 2026-12-09). The Hugging Face `oneLooksAwayEval` is the paper's `oneLooksAwayEval_long`. |
-| `gs://solaris-central1/solaris/data/neurips_eval_coMovement/coMovementAlwaysRelativeMotionEval` (team-only bucket) | Co-Movement ground truth (published as `coMovementEval`); not on Hugging Face yet |
+| [`daohanlu/solaris-eval-comovement`](https://huggingface.co/datasets/daohanlu/solaris-eval-comovement) | Co-Movement ground truth, published as `coMovementEval`. It is the paper's `coMovementAlwaysRelativeMotionEval`: all 128 files match the team's copy in `gs://solaris-central1/solaris/data/neurips_eval_coMovement/` (checked 2026-12-10). |
 | [`nyu-visionx/solaris`](https://huggingface.co/nyu-visionx/solaris) | Released weights: `solaris.pt` and its training stages. The ablation checkpoints are not released. |
 
 ## From the archived paper runs (this repo)
@@ -40,15 +40,12 @@ provenance doc.
 
 ## From scratch with the public release
 
-In a checkout of `solaris-wm/solaris` that includes PR #7, set up as its README describes:
+In a checkout of the `v2` branch of `solaris-wm/solaris`, set up as its README describes:
 
 ```bash
 hf download nyu-visionx/solaris --local-dir ./pretrained
 hf download nyu-visionx/solaris-eval-datasets --local-dir ./datasets --repo-type dataset
-# Co-Movement ground truth, until it is on Hugging Face (team-only bucket):
-mkdir -p ./datasets/eval/coMovementEval
-gsutil -m cp -r gs://solaris-central1/solaris/data/neurips_eval_coMovement/coMovementAlwaysRelativeMotionEval/test \
-    ./datasets/eval/coMovementEval/
+hf download daohanlu/solaris-eval-comovement --local-dir ./datasets --repo-type dataset
 ```
 
 1. **Generate the eval videos** (32 episodes per eval set). FID is printed in the log:
